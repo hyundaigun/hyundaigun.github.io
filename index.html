@@ -1223,7 +1223,7 @@
       <p class="sec-sub">믿고 맡길 수 있는 담당자를 찾는 분들께 드리는 약속입니다.</p>
       
       <div class="letter-carousel-wrap">
-        <div class="letter-slider" id="letterSlider">
+        <div class="letter-slider">
           <div class="letter-card">
             <div>
               <div class="letter-card-tag">01</div>
@@ -1266,14 +1266,14 @@
         </div>
 
         <div class="letter-nav">
-          <div class="letter-dots" id="letterDots">
+          <div class="letter-dots">
             <span class="letter-dot active" data-idx="0"></span>
             <span class="letter-dot" data-idx="1"></span>
             <span class="letter-dot" data-idx="2"></span>
           </div>
           <div class="letter-ctrls">
-            <button type="button" class="letter-btn" id="letterPrev" disabled>← 이전</button>
-            <button type="button" class="letter-btn" id="letterNext">다음 →</button>
+            <button type="button" class="letter-btn letter-prev" disabled>← 이전</button>
+            <button type="button" class="letter-btn letter-next">다음 →</button>
           </div>
         </div>
       </div>
@@ -1340,7 +1340,7 @@
       <p class="sec-sub">믿고 맡길 수 있는 담당자를 찾는 분들께 드리는 약속입니다.</p>
       
       <div class="letter-carousel-wrap">
-        <div class="letter-slider" id="letterSlider">
+        <div class="letter-slider">
           <div class="letter-card">
             <div>
               <div class="letter-card-tag">01</div>
@@ -1383,14 +1383,14 @@
         </div>
 
         <div class="letter-nav">
-          <div class="letter-dots" id="letterDots">
+          <div class="letter-dots">
             <span class="letter-dot active" data-idx="0"></span>
             <span class="letter-dot" data-idx="1"></span>
             <span class="letter-dot" data-idx="2"></span>
           </div>
           <div class="letter-ctrls">
-            <button type="button" class="letter-btn" id="letterPrev" disabled>← 이전</button>
-            <button type="button" class="letter-btn" id="letterNext">다음 →</button>
+            <button type="button" class="letter-btn letter-prev" disabled>← 이전</button>
+            <button type="button" class="letter-btn letter-next">다음 →</button>
           </div>
         </div>
       </div>
@@ -1682,42 +1682,41 @@
       renderDelivery(btn.dataset.cat);
     });
 
-    // Letter Carousel
-    const letterSlider = document.getElementById("letterSlider");
-    const letterDots = document.querySelectorAll(".letter-dot");
-    const letterPrev = document.getElementById("letterPrev");
-    const letterNext = document.getElementById("letterNext");
+    // Letter Carousel (bind all instances independently)
+    document.querySelectorAll(".letter-carousel-wrap").forEach(wrap => {
+      const slider = wrap.querySelector(".letter-slider");
+      const dots = wrap.querySelectorAll(".letter-dot");
+      const prev = wrap.querySelector(".letter-prev");
+      const next = wrap.querySelector(".letter-next");
+      if (!slider) return;
 
-    function updateLetterDots() {
-      if (!letterSlider) return;
-      const cardWidth = letterSlider.offsetWidth;
-      const index = Math.round(letterSlider.scrollLeft / cardWidth);
-      letterDots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === index);
-      });
-      if (letterPrev) letterPrev.disabled = index === 0;
-      if (letterNext) letterNext.disabled = index >= letterDots.length - 1;
-    }
+      function updateDots() {
+        const cardWidth = slider.offsetWidth;
+        if (!cardWidth) return;
+        const index = Math.round(slider.scrollLeft / cardWidth);
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+        if (prev) prev.disabled = index === 0;
+        if (next) next.disabled = index >= dots.length - 1;
+      }
 
-    if (letterSlider) {
-      letterSlider.addEventListener("scroll", updateLetterDots, { passive: true });
-      letterDots.forEach(dot => {
+      slider.addEventListener("scroll", updateDots, { passive: true });
+      dots.forEach(dot => {
         dot.addEventListener("click", () => {
           const idx = parseInt(dot.dataset.idx, 10);
-          letterSlider.scrollTo({ left: idx * letterSlider.offsetWidth, behavior: "smooth" });
+          slider.scrollTo({ left: idx * slider.offsetWidth, behavior: "smooth" });
         });
       });
-      if (letterPrev) {
-        letterPrev.addEventListener("click", () => {
-          letterSlider.scrollBy({ left: -letterSlider.offsetWidth, behavior: "smooth" });
+      if (prev) {
+        prev.addEventListener("click", () => {
+          slider.scrollBy({ left: -slider.offsetWidth, behavior: "smooth" });
         });
       }
-      if (letterNext) {
-        letterNext.addEventListener("click", () => {
-          letterSlider.scrollBy({ left: letterSlider.offsetWidth, behavior: "smooth" });
+      if (next) {
+        next.addEventListener("click", () => {
+          slider.scrollBy({ left: slider.offsetWidth, behavior: "smooth" });
         });
       }
-    }
+    });
 
     document.getElementById("familySite").addEventListener("change", (e) => {
       const url = e.target.value;

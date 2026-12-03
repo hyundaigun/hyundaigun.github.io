@@ -71,16 +71,16 @@
       white-space: nowrap;
     }
     .logo img {
-      height: 15px;
+      height: 17px;
       width: auto;
       display: block;
       flex-shrink: 0;
     }
     .logo-sep { color: #9CA3AF; font-weight: 400; flex-shrink: 0; }
     .logo-sub {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
-      font-size: 12.5px;
+      font-size: 13px;
       white-space: nowrap;
     }
     .nav {
@@ -757,6 +757,10 @@
     }
 
     @media (min-width: 760px) {
+      .logo { gap: 9px; }
+      .logo img { height: 21px; }
+      .logo-sub { font-size: 15px; }
+      .header-btn { padding: 8px 15px; font-size: 13.5px; }
       .nav { display: flex; }
       .hero-band { padding: 52px 0 54px; }
       .hero-grid { grid-template-columns: 1.3fr 0.9fr; }

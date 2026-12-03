@@ -1160,7 +1160,7 @@
 
       let sent = false;
       try {
-        const res = await fetch("https://formsubmit.co/ajax/limseungun88@naver.com", {
+        const res = await fetch("https://formspree.io/f/mvkaeewe", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -1168,8 +1168,6 @@
           },
           body: JSON.stringify({
             _subject: `[차도남 견적] ${model} · ${name}`,
-            _template: "table",
-            _captcha: "false",
             성함: name,
             연락처: phone,
             관심차종: model,
@@ -1180,7 +1178,7 @@
         });
         if (res.ok) {
           const data = await res.json().catch(() => ({}));
-          if (data.success === "true" || data.success === true || res.status === 200) {
+          if (data.ok === true || res.status === 200) {
             sent = true;
           }
         }

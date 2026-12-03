@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>차도남 임승건 | 현대자동차 수원 세류대리점</title>
+  <style>
+    :root {
+      --navy: #002C5F;
+      --ink: #14171C;
+      --sub: #555D6B;
+      --line: #E5E7EB;
+      --bg: #FFFFFF;
+      --soft: #F7F8FA;
+      --blue: #0066B3;
+      --kakao: #FEE500;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #FFFFFF;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      min-width: 0;
+      white-space: nowrap;
+    }
+    .logo img {
+      height: 15px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+    .logo-sep { color: #9CA3AF; font-weight: 400; flex-shrink: 0; }
+    .logo-sub {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .nav {
+      display: none;
+      gap: 24px;
+      font-size: 13.5px;
+      color: var(--sub);
+    }
+    .nav a:hover { color: var(--navy); }
+    .header-btn {
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero-band {
+      background: linear-gradient(155deg, #001B3D 0%, #002C5F 65%, #0A3E7A 100%);
+      color: #fff;
+      padding: 38px 0 44px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #A8C8EE;
+      margin-bottom: 10px;
+    }
+    .hero-band h1 {
+      font-size: 27px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .hero-desc {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 45ch;
+      margin-bottom: 14px;
+    }
+    .hero-hours {
+      font-size: 13px;
+      color: #C7DDF6;
+      margin-bottom: 22px;
+    }
+    .hero-hours strong { color: #fff; font-weight: 600; }
+    .hero-band .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn-navy { background: #fff; color: var(--navy); }
+    .btn-kakao { background: var(--kakao); color: #191600; }
+    .btn-yt { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.28); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #D1D5DB; }
+
+    .profile-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .profile-box img {
+      width: 102px;
+      height: 124px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 8px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .profile-name { font-size: 16.5px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .profile-team { font-size: 12.8px; color: #B4D2F5; font-weight: 600; margin-bottom: 8px; }
+    .profile-info { font-size: 13px; color: rgba(255, 255, 255, 0.85); line-height: 1.5; }
+    .profile-tag {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 12px;
+      font-weight: 600;
+      color: #D4E5F7;
+      letter-spacing: -0.02em;
+    }
+
+    /* Sections */
+    .sec {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec:last-of-type { border-bottom: none; }
+    .sec-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .sec-sub {
+      font-size: 14px;
+      color: var(--sub);
+      margin-bottom: 20px;
+    }
+
+    /* Intro Letter Carousel */
+    .letter-carousel-wrap {
+      position: relative;
+      margin-top: 14px;
+    }
+    .letter-slider {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px 2px;
+    }
+    .letter-slider::-webkit-scrollbar { display: none; }
+    .letter-card {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px 20px;
+      font-size: 14.5px;
+      color: #262A30;
+      line-height: 1.8;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+    }
+    .letter-card-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .letter-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .letter-card p + p { margin-top: 10px; }
+    .letter-card-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .letter-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 0 4px;
+    }
+    .letter-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .letter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #D1D5DB;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .letter-dot.active {
+      width: 22px;
+      border-radius: 4px;
+      background: var(--navy);
+    }
+    .letter-ctrls {
+      display: flex;
+      gap: 6px;
+    }
+    .letter-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+    }
+    .letter-btn:active { background: var(--soft); }
+    .letter-btn:disabled { opacity: 0.4; cursor: default; }
+
+    /* Delivery Table & Promo Cards */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .promo-card {
+      background: #F4F7FB;
+      border: 1px solid #DCE6F2;
+      border-radius: 10px;
+      padding: 18px 18px 16px;
+    }
+    .promo-card-genesis {
+      background: #F8F7F5;
+      border-color: #E5E0D8;
+    }
+    .promo-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    }
+    .promo-card-head strong { font-size: 15px; color: var(--navy); }
+    .promo-card-genesis .promo-card-head strong { color: #1C1C1E; }
+    .promo-card-head span { font-size: 12px; font-weight: 600; color: var(--sub); }
+    .promo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.3px;
+      line-height: 1.6;
+      color: #2A2F36;
+    }
+    .promo-list li strong { color: #0F172A; }
+    .promo-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.1);
+      font-size: 12px;
+      color: var(--sub);
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+    .tab {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--sub);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .del-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .del-table th {
+      text-align: left;
+      font-size: 12.5px;
+      color: var(--sub);
+      font-weight: 600;
+      padding: 10px 8px;
+      border-bottom: 1px solid #D1D5DB;
+    }
+    .del-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .del-time { font-weight: 700; color: var(--navy); white-space: nowrap; }
+    .del-note { font-size: 12.5px; color: var(--sub); }
+
+    /* Quote Form */
+    .form-wrap {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px 20px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .field textarea { min-height: 80px; resize: vertical; }
+    .form-bottom {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .form-hint { font-size: 12.5px; color: var(--sub); }
+    .btn-submit-full {
+      width: 100%;
+      padding: 13px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 6px;
+    }
+    .form-sub-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .btn-call-large {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 14px;
+      border-radius: 6px;
+    }
+    .btn-call-large svg { width: 17px; height: 17px; color: var(--navy); }
+    .btn-kakao-large {
+      width: 100%;
+      background: var(--kakao);
+      color: #191600;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 6px;
+    }
+    .btn-kakao-large svg { width: 17px; height: 17px; }
+    .form-result {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 6px;
+      background: #EDF3FA;
+      color: var(--navy);
+      font-size: 13.5px;
+    }
+
+    /* Video List */
+    .yt-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .yt-sec-head .sec-title { margin-bottom: 0; }
+    .yt-channel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #FFF1F2;
+      border: 1px solid #FECDD3;
+      color: #D90429;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .yt-channel-badge svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .video-list {
+      border-top: 1px solid var(--line);
+    }
+    .video-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .video-row:hover { background: var(--soft); }
+    .video-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .video-thumb {
+      width: 68px;
+      height: 52px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      background: #0F172A;
+    }
+    .video-ep { font-size: 12px; font-weight: 700; color: #D90429; margin-right: 8px; }
+    .video-name { font-size: 14.5px; font-weight: 600; }
+    .video-desc { font-size: 13px; color: var(--sub); margin-top: 2px; }
+    .video-go {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #D90429;
+      white-space: nowrap;
+    }
+    .video-go svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* Official Price Banners */
+    .price-banners {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .price-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .price-banner:hover { opacity: 0.92; }
+    .price-banner-hyundai {
+      background: #002C5F;
+      color: #fff;
+    }
+    .price-banner-genesis {
+      background: #141414;
+      color: #fff;
+      border: 1px solid #2C2C2E;
+    }
+    .price-banner-logo {
+      height: 17px;
+      width: auto;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .price-banner-logo-genesis {
+      height: 28px;
+      width: auto;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .price-banner-title { font-size: 14px; font-weight: 700; }
+    .price-banner-arrow { font-size: 13px; font-weight: 600; opacity: 0.9; white-space: nowrap; }
+
+    /* Media / Location Cards */
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .loc-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .loc-card img {
+      width: 100%;
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+    .loc-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .loc-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .loc-desc { font-size: 13px; color: var(--sub); line-height: 1.55; margin-top: 2px; }
+    .loc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .loc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--ink);
+    }
+    .loc-btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .text-link { font-size: 13px; font-weight: 600; color: var(--navy); text-decoration: underline; }
+
+    /* FAQ */
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 15px 4px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 4px 15px;
+      font-size: 13.8px;
+      color: var(--sub);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    footer {
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--sub);
+      border-top: 1px solid var(--line);
+      line-height: 1.75;
+    }
+
+    @media (min-width: 760px) {
+      .nav { display: flex; }
+      .hero-band { padding: 52px 0 54px; }
+      .hero-grid { grid-template-columns: 1.3fr 0.9fr; }
+      .hero-band h1 { font-size: 34px; }
+      .hero-band .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .btn { padding: 11px 16px; font-size: 14px; gap: 7px; }
+      .letter-slider { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; overflow: visible; }
+      .letter-card { min-height: 100%; }
+      .letter-nav { display: none; }
+      .pillars { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-full { grid-column: 1 / -1; }
+      .form-sub-actions { grid-template-columns: 1.2fr 1fr; }
+      .promo-grid { grid-template-columns: 1fr 1fr; }
+      .price-banners { grid-template-columns: 1fr 1fr; }
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <img src="hyundai-logo.png" alt="HYUNDAI" />
+        <span class="logo-sep">×</span>
+        <span class="logo-sub">차도남의 차량백과</span>
+      </div>
+      <nav class="nav">
+        <a href="#about">소개</a>
+        <a href="#quote">견적 문의</a>
+        <a href="#videos">차량백과</a>
+        <a href="#location">오시는 길</a>
+        <a href="#delivery">12월 납기</a>
+      </nav>
+      <a class="header-btn" href="#quote">견적 신청</a>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-label">차량 구매에 도움을 주는 남자 · 차도남</div>
+          <h1>차는 며칠 만에 고르지만,<br />담당자는 몇 년을 함께합니다.</h1>
+          <p class="hero-desc">현대자동차 수원 세류대리점 임승건 차장<br />첫 상담부터 출고 후 관리까지 곁에서 챙깁니다.</p>
+          <div class="hero-hours">상담 시간 · 매일 <strong>09:00 ~ 21:00</strong></div>
+          <div class="actions">
+            <a class="btn btn-kakao" href="https://open.kakao.com/o/sbHZ2KZi" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.48 2 10.76c0 2.75 1.82 5.16 4.56 6.53-.15.55-.96 3.51-1 3.74 0 0-.02.18.1.25.11.07.25.02.25.02.33-.05 3.85-2.51 4.46-2.94.53.08 1.08.12 1.63.12 5.52 0 10-3.48 10-7.72S17.52 3 12 3z"/></svg>
+              카카오톡 상담
+            </a>
+            <a class="btn btn-navy" href="tel:01046455432">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              전화 상담
+            </a>
+            <a class="btn btn-yt" href="https://www.youtube.com/@HYUNDAIGUN" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+              유튜브 보기
+            </a>
+          </div>
+        </div>
+        <div class="profile-box">
+          <img src="profile.jpg" alt="임승건 차장" />
+          <div>
+            <div class="profile-name">임승건 차장</div>
+            <div class="profile-team">수원 세류대리점 영업3팀</div>
+            <div class="profile-info">010-4645-5432</div>
+            <div class="profile-tag">2010년부터 현대자동차 한 길만</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <section class="sec" id="about">
+      <h2 class="sec-title">차량 구매를 고민하시는 고객님께</h2>
+      <p class="sec-sub">믿고 맡길 수 있는 담당자를 찾는 분들께 드리는 약속입니다.</p>
+      
+      <div class="letter-carousel-wrap">
+        <div class="letter-slider" id="letterSlider">
+          <div class="letter-card">
+            <div>
+              <div class="letter-card-tag">01</div>
+              <h3>할인보다 중요한 건,<br />나와 결이 맞는 담당자입니다</h3>
+              <p>그동안 현대·기아가 온라인 영업을 제한해 왔기에 현장의 실무자들은 온라인에 잘 보이지 않았고, 그 빈자리에는 현대자동차 공식 카마스터가 아닌, 광고와 할인 조건을 앞세운 비대면 중개·대행 채널이나 리스·렌트 에이전시, 지식과 실제 실무 경험이 없는 단기 판매 직원들이 자리 잡았습니다.</p>
+              <p>고객님마다 할인이 우선순위일 수도, 꼼꼼한 설명과 사후 관리가 더 중요할 수도 있습니다. 하지만 이는 성향의 차이일 뿐 관리 자체가 빠진 비대면 진행과는 다릅니다. 다년간 출고를 해보니 내 성향에 맞고 믿고 맡길 수 있는 담당자를 찾는 게 가장 중요합니다.</p>
+            </div>
+            <div class="letter-card-footer">
+              <span></span>
+              <span>1 / 3</span>
+            </div>
+          </div>
+
+          <div class="letter-card">
+            <div>
+              <div class="letter-card-tag">02</div>
+              <h3>멀리 계신 고객님께도<br />솔직하게 말씀드립니다</h3>
+              <p>간혹 "서비스센터 번호가 있는데 담당자가 뭐가 필요하냐"는 말도 들리지만, 실제 차를 타다 보면 전혀 다릅니다. 요즘 차는 기능이 워낙 많아 기능 설명부터 사고·정비·보증 문의까지 바로 짚어줄 사람이 꼭 필요합니다.</p>
+              <p>다만 담당자를 찾으실 때 집이나 직장에서 가까운 쪽이 직접 케어받기 수월한 건 사실이니 선택의 기준으로 함께 감안하시는 게 좋습니다. 저 역시 멀리 계신 분들께는 거리상 연락으로 챙겨드리는 게 대부분이지만 언제든 상세히 안내해 드리며, 유튜브에 차량백과를 올리는 것도 멀리 계신 분들까지 기능을 제대로 활용하시길 바라서입니다.</p>
+            </div>
+            <div class="letter-card-footer">
+              <span></span>
+              <span>2 / 3</span>
+            </div>
+          </div>
+
+          <div class="letter-card">
+            <div>
+              <div class="letter-card-tag">03</div>
+              <h3>작은 실수 하나에도<br />피해는 고객님 몫이기에</h3>
+              <p>경험 없이 당장 판매만 앞세우다 보면 작은 실수에도 피해는 고스란히 고객님 몫이 되고, 담당자가 쉽게 그만둬 버려 난감해지는 경우를 현장에서 적지 않게 봅니다.</p>
+              <p>저 역시 판매자이기에 앞서 한 사람의 소비자로 생각해 보면, 굳이 자주 연락을 주고받지 않더라도 내가 필요할 때 언제든 마음 편하게 의지하고 정확한 상담을 받을 수 있는 전문적인 담당자가 곁에 있었으면 합니다.</p>
+              <p>몇 년 뒤 연락해도 같은 번호로 받고, 찾아오시면 여전히 같은 자리에 있는 사람. 복잡한 절차를 정확히 짚어주고 책임을 피하지 않으며, 타시는 내내 든든한 내 담당자로 남겠습니다.</p>
+            </div>
+            <div class="letter-card-footer">
+              <span></span>
+              <span>3 / 3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="letter-nav">
+          <div class="letter-dots" id="letterDots">
+            <span class="letter-dot active" data-idx="0"></span>
+            <span class="letter-dot" data-idx="1"></span>
+            <span class="letter-dot" data-idx="2"></span>
+          </div>
+          <div class="letter-ctrls">
+            <button type="button" class="letter-btn" id="letterPrev" disabled>← 이전</button>
+            <button type="button" class="letter-btn" id="letterNext">다음 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="quote">
+      <h2 class="sec-title">견적 · 상담 신청</h2>
+      <p class="sec-sub">상담 시간 09:00 ~ 21:00<br />남겨주시면 확인 후 바로 연락드립니다.</p>
+
+      <form class="form-wrap" id="quoteForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="qName">성함</label>
+            <input id="qName" type="text" placeholder="홍길동" required />
+          </div>
+          <div class="field">
+            <label for="qPhone">연락처</label>
+            <input id="qPhone" type="tel" placeholder="010-0000-0000" required />
+          </div>
+          <div class="field">
+            <label for="qModel">관심 차종</label>
+            <input id="qModel" type="text" placeholder="예: 그랜저 하이브리드, GV80" required />
+          </div>
+          <div class="field">
+            <label for="qMethod">구매 방식</label>
+            <select id="qMethod">
+              <option value="할부">할부</option>
+              <option value="일시불">일시불</option>
+              <option value="장기렌트 / 리스">장기렌트 / 리스</option>
+              <option value="상담 후 결정">상담 후 결정</option>
+            </select>
+          </div>
+          <div class="field form-full">
+            <label for="qNote">문의 내용 (선택)</label>
+            <textarea id="qNote" placeholder="원하시는 트림, 색상, 예상 출고 시기를 적어주세요."></textarea>
+          </div>
+        </div>
+        <div class="form-bottom">
+          <div class="form-hint">입력하신 정보는 견적 안내 목적 외에 사용되지 않습니다.</div>
+          <button type="submit" class="btn btn-submit-full">견적 신청하기</button>
+          
+          <div class="form-sub-actions">
+            <a class="btn btn-call-large" href="tel:01046455432">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              빠른 전화 상담
+            </a>
+            <a class="btn btn-kakao-large" href="https://open.kakao.com/o/sbHZ2KZi" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.48 2 10.76c0 2.75 1.82 5.16 4.56 6.53-.15.55-.96 3.51-1 3.74 0 0-.02.18.1.25.11.07.25.02.25.02.33-.05 3.85-2.51 4.46-2.94.53.08 1.08.12 1.63.12 5.52 0 10-3.48 10-7.72S17.52 3 12 3z"/></svg>
+              카카오톡 1:1 상담
+            </a>
+          </div>
+        </div>
+        <div class="form-result" id="formResult"></div>
+      </form>
+    </section>
+
+    <section class="sec" id="videos">
+      <div class="yt-sec-head">
+        <h2 class="sec-title">차도남의 현대적인 차량백과</h2>
+        <a class="yt-channel-badge" href="https://www.youtube.com/@HYUNDAIGUN" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+          YouTube 바로가기
+        </a>
+      </div>
+      <p class="sec-sub">실제 운행에 바로 도움 되는 기능만 짧게 정리했습니다.</p>
+      <div class="video-list">
+        <a class="video-row" href="https://www.youtube.com/@HYUNDAIGUN" target="_blank" rel="noopener">
+          <div class="video-left">
+            <img class="video-thumb" src="thumb-ep1.jpg" alt="순정 빌트인 캠 2 Plus" />
+            <div>
+              <div><span class="video-ep">01</span><span class="video-name">순정 빌트인 캠 2 Plus</span></div>
+              <div class="video-desc">사제 블랙박스 대신 순정을 고르는 이유</div>
+            </div>
+          </div>
+          <span class="video-go"><svg viewBox="0 0 24 24"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>재생 →</span>
+        </a>
+        <a class="video-row" href="https://www.youtube.com/@HYUNDAIGUN" target="_blank" rel="noopener">
+          <div class="video-left">
+            <img class="video-thumb" src="thumb-ep2.jpg" alt="페달 오조작 안전 보조 (PMSA)" />
+            <div>
+              <div><span class="video-ep">02</span><span class="video-name">페달 오조작 안전 보조 (PMSA)</span></div>
+              <div class="video-desc">브레이크 대신 가속페달을 밟았을 때</div>
+            </div>
+          </div>
+          <span class="video-go"><svg viewBox="0 0 24 24"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>재생 →</span>
+        </a>
+        <a class="video-row" href="https://www.youtube.com/@HYUNDAIGUN" target="_blank" rel="noopener">
+          <div class="video-left">
+            <img class="video-thumb" src="thumb-ep3.jpg" alt="기억 후진 보조 (MRA)" />
+            <div>
+              <div><span class="video-ep">03</span><span class="video-name">기억 후진 보조 (MRA)</span></div>
+              <div class="video-desc">좁은 골목 진입 경로 최대 50m 기억 후진</div>
+            </div>
+          </div>
+          <span class="video-go"><svg viewBox="0 0 24 24"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>재생 →</span>
+        </a>
+        <a class="video-row" href="https://www.youtube.com/@HYUNDAIGUN" target="_blank" rel="noopener">
+          <div class="video-left">
+            <img class="video-thumb" src="thumb-ep4.jpg" alt="디지털 키 2 &amp; 원격 스마트 주차 보조 2" />
+            <div>
+              <div><span class="video-ep">04·05</span><span class="video-name">디지털 키 2 &amp; 원격 스마트 주차 보조 2</span></div>
+              <div class="video-desc">차 키 없이 폰으로, 내린 채로 직각·사선 주차까지</div>
+            </div>
+          </div>
+          <span class="video-go"><svg viewBox="0 0 24 24"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>재생 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" id="location">
+      <h2 class="sec-title">오시는 길</h2>
+      <p class="sec-sub">방문 상담을 원하시면 미리 연락 주세요.<br />대기 없이 바로 안내해 드리겠습니다.</p>
+      <div class="two-col">
+        <div class="loc-card">
+          <img src="card.png" alt="임승건 디지털 명함" />
+          <div class="loc-body">
+            <div style="font-size:13px; color:var(--sub); line-height:1.5;">
+              <strong style="color:var(--ink); display:block; font-size:14.5px; margin-bottom:2px;">현대자동차 수원 세류대리점 임승건 차장</strong>
+              휴대폰 010-4645-5432 · 전시장 031-221-2900
+            </div>
+            <div class="loc-actions">
+              <a class="loc-btn loc-btn-primary" href="tel:01046455432">휴대폰 연결</a>
+              <a class="loc-btn" href="tel:0312212900">전시장 연결</a>
+            </div>
+          </div>
+        </div>
+        <div class="loc-card">
+          <img src="map.png" alt="현대자동차 수원 세류대리점 약도" />
+          <div class="loc-body">
+            <div style="display:flex; flex-direction:column; gap:5px; font-size:13px; line-height:1.5; color:var(--sub);">
+              <div><strong style="color:var(--ink); display:inline-block; width:44px;">주소</strong> 경기도 수원시 권선구 권선로 550</div>
+              <div><strong style="color:var(--ink); display:inline-block; width:44px;">위치</strong> 스타벅스 수원세류DT점 바로 옆 · 주차 가능</div>
+              <div><strong style="color:var(--ink); display:inline-block; width:44px;">시간</strong> 매일 09:00 ~ 21:00 (사전 예약 시 대기 없음)</div>
+            </div>
+            <div class="loc-actions" style="grid-template-columns: 1fr;">
+              <a class="loc-btn loc-btn-primary" href="https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%88%98%EC%9B%90%EC%84%B8%EB%A5%98%EB%8C%80%EB%A6%AC%EC%A0%90" target="_blank" rel="noopener">네이버 지도로 길찾기 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="delivery">
+      <h2 class="sec-title">12월 주요 프로모션 및 예상 납기</h2>
+      <p class="sec-sub">2026년 12월 기준이며, 색상·옵션·재고에 따라 달라질 수 있습니다.</p>
+
+      <div class="promo-grid">
+        <div class="promo-card">
+          <div class="promo-card-head">
+            <strong>현대자동차 12월 공식 혜택</strong>
+            <span>~12/31 출고 기준</span>
+          </div>
+          <ul class="promo-list">
+            <li><strong>그랜저 (HEV 포함)</strong> : 모빌리티 표준형(선수율 20%↑) <strong>36·48·60개월 무이자 0%</strong> (최대 약 630~700만 이자 절감) 또는 KSF 사양 무상/100만 · 구형 생산월 300~450만</li>
+            <li><strong>싼타페 (HEV 포함)</strong> : 모빌리티 표준형(선수율 20%↑) <strong>최대 60개월 무이자 0%</strong> (최대 약 540~580만 이자 절감) 또는 KSF 100만 · 10월 이전 생산분 100만 추가</li>
+            <li><strong>아반떼 (HEV 포함)</strong> : K-세일 페스타 최대 <strong>280만 상당</strong> (가솔린 기본 100만 + 인기사양 무상 + 워런티/바디케어 + 토탈 카 케어)</li>
+            <li><strong>하이브리드 세제 혜택 올해 종료</strong> : 최대 약 <strong>106만 원</strong> 혜택, 12월 31일 출고분까지 적용</li>
+            <li><strong>포터 II 무이자 · EV 조건</strong> : LPDi 모빌리티 표준형(<strong>선수율 30%↑</strong>) <strong>36·48·60개월 무이자 0%</strong> (이자 약 140~250만 절감) + 노후차 20만·상생파트너 70만 / EV 부담 DOWN 2.8%·생산월 100만</li>
+            <li><strong>팰리세이드 · EV</strong> : 팰리세이드 생산월 최대 200만 / 아이오닉5·6·코나EV 생산월 100만(아이오닉9 200만)</li>
+          </ul>
+          <div class="promo-note">※ 무이자 할부는 현대카드 M계열/전용카드 선수금 전액 결제(그랜저·싼타페 20%↑, 포터 LPDi 30%↑) 기준이며, 그랜저·싼타페 KSF 혜택과 중복 불가</div>
+        </div>
+
+        <div class="promo-card promo-card-genesis">
+          <div class="promo-card-head">
+            <strong>제네시스 12월 공식 혜택</strong>
+            <span>~12/31 출고 기준</span>
+          </div>
+          <ul class="promo-list">
+            <li><strong>G80 · GV70 스페셜 오퍼</strong> : KSF 특별조건 <strong>200만 원</strong> + 9월 이전 대상 생산분 <strong>G80 5% / GV70 3%</strong> 추가 할인 (전동화 제외)</li>
+            <li><strong>G80 리미티드 오퍼 (2.5T)</strong> : 60개월 차량반납 유예형 할부 <strong>금리 3.7%</strong> (최대 유예율 60%, 선수금 20% 시 월 26만 원~) · 렌트/리스 추가 10% 혜택</li>
+            <li><strong>트레이드인 프로그램</strong> : 현대·제네시스 인증중고차 매각 후 15일 내 출고 시 <strong>당사 200만 · 타사 100만 원</strong> 할인 (GV80 HEV·GV90 제외)</li>
+            <li><strong>전시차 · EV · 상생파트너</strong> : 일반 전시차 50만(G90·GV90 100만) / EV 웰컴 크레딧 20만 / 상생파트너 50만</li>
+          </ul>
+          <div class="promo-note">※ 개인·개인사업자 기준이며, 재고 소진 및 등급·옵션에 따라 적용 조건이 달라집니다.</div>
+        </div>
+      </div>
+
+      <div class="tabs" id="delTabs">
+        <button class="tab active" data-cat="all">전체</button>
+        <button class="tab" data-cat="hyundai">현대 승용·SUV</button>
+        <button class="tab" data-cat="genesis">제네시스</button>
+        <button class="tab" data-cat="commercial">친환경·상용</button>
+      </div>
+
+      <table class="del-table">
+        <thead>
+          <tr>
+            <th>차종</th>
+            <th>예상 납기</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody id="delBody"></tbody>
+      </table>
+
+      <div class="price-banners">
+        <a class="price-banner price-banner-hyundai" href="https://www.hyundai.com/kr/ko/e/vehicles/catalog-price-download" target="_blank" rel="noopener">
+          <div>
+            <img class="price-banner-logo" src="hyundai-logo-white.png" alt="HYUNDAI" />
+            <div class="price-banner-title">공식 가격표 · 카탈로그</div>
+          </div>
+          <span class="price-banner-arrow">바로가기 →</span>
+        </a>
+        <a class="price-banner price-banner-genesis" href="https://www.genesis.com/kr/ko/support/download-center/genesis-models.html" target="_blank" rel="noopener">
+          <div>
+            <img class="price-banner-logo-genesis" src="genesis-logo.png" alt="GENESIS" />
+            <div class="price-banner-title">공식 가격표 · 카탈로그</div>
+          </div>
+          <span class="price-banner-arrow">바로가기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" id="faq">
+      <h2 class="sec-title">자주 묻는 질문</h2>
+      <div style="border-top: 1px solid var(--line); margin-top: 14px;">
+        <div class="faq-item">
+          <button class="faq-q">전국 어느 대리점이든 차량 가격은 같은가요? <span>+</span></button>
+          <div class="faq-a">현대자동차 공식 신차 가격은 전국 모든 대리점이 동일합니다. 다만 이달의 프로모션·할부·리스/렌트 조건에 따라 실부담이 달라지므로 가장 유리한 조합을 안내해 드립니다.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">수원이 아닌 타 지역에서도 비대면 출고가 가능한가요? <span>+</span></button>
+          <div class="faq-a">네, 전국 어디든 계약부터 탁송·인도까지 진행 가능합니다. 온라인으로 서류를 안내드리고 출고 후 사후관리도 동일하게 챙겨드립니다.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">법인차·장기렌트·리스 상담도 받을 수 있나요? <span>+</span></button>
+          <div class="faq-a">개인, 개인사업자, 법인까지 세제 및 유지비 조건에 맞춰 할부·리스·장기렌트 시나리오를 비교해 드립니다.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div style="font-weight:600; color:var(--ink); margin-bottom:4px;">현대자동차 수원 세류대리점 영업3팀 임승건 차장</div>
+    <div>경기도 수원시 권선구 권선로 550</div>
+    <div>상담시간 매일 09:00 ~ 21:00</div>
+    <div style="margin-top:10px; display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap;">
+      <a class="text-link" href="tel:01046455432">휴대폰 010-4645-5432 전화 연결</a>
+      <span style="color:#D1D5DB;">|</span>
+      <a class="text-link" href="tel:0312212900">전시장 031-221-2900</a>
+    </div>
+    <div style="margin-top:12px; font-size:12px; color:#9CA3AF; letter-spacing:0.01em;">hyundaigun.com · © 임승건</div>
+  </footer>
+
+  <script>
+    const deliveries = [
+      // 현대 승용 · SUV
+      { cat: "hyundai", name: "아반떼", time: "1개월 / 3주", note: "N 1개월 / 가솔린·HEV 3주 (N 모노크롬 +2주)" },
+      { cat: "hyundai", name: "쏘나타", time: "3주 / 1개월", note: "가솔린·LPi 3주 / HEV 1개월 (택시 1개월)" },
+      { cat: "hyundai", name: "그랜저", time: "즉시 출고", note: "가솔린·LPi·HEV 즉시 출고 (신규 주문 시 2~3주)" },
+      { cat: "hyundai", name: "베뉴", time: "약 6개월", note: "가솔린 전용" },
+      { cat: "hyundai", name: "코나", time: "1개월 / 3주", note: "가솔린 1개월 / HEV 3주 / EV 2개월 (EV 재고 즉시)" },
+      { cat: "hyundai", name: "투싼", time: "약 3개월", note: "가솔린 · HEV (연내 출고 어려움)" },
+      { cat: "hyundai", name: "싼타페", time: "별도 공지", note: "26MY 단산 · 보유 재고 한정 즉시 출고" },
+      { cat: "hyundai", name: "팰리세이드", time: "약 2주", note: "가솔린·HEV 보유재고 즉시 / 하이루프 3주" },
+
+      // 제네시스 (전 차종)
+      { cat: "genesis", name: "G70", time: "3주 / 1개월", note: "세단 3주 / 슈팅브레이크 1개월" },
+      { cat: "genesis", name: "G80", time: "별도 공지", note: "27MY 전 생산마감 · 보유 재고 한정 즉시 출고" },
+      { cat: "genesis", name: "G80 EV / G90", time: "약 1개월", note: "G80 전동화 1개월 / G90(LWB) 보유재고 즉시 출고" },
+      { cat: "genesis", name: "GV60", time: "1개월 / 1.5개월", note: "일반 1개월 / 마그마 1.5개월 (도장·검사 추가 소요)" },
+      { cat: "genesis", name: "GV70", time: "3주 / 1개월", note: "가솔린 3주 / EV 1개월 (2WD·매트 컬러 +0.5개월)" },
+      { cat: "genesis", name: "GV80 / 쿠페", time: "약 1개월", note: "가솔린·쿠페·HEV (HEV 2WD 선택 시 +1개월)" },
+      { cat: "genesis", name: "GV90", time: "별도 공지", note: "출고 개시 및 배정 일정 별도 안내 예정" },
+
+      // 친환경 · 상용
+      { cat: "commercial", name: "아이오닉 5", time: "즉시 / 2개월", note: "일반 EV 즉시 출고 가능 / 5 N 로트 생산(2개월)" },
+      { cat: "commercial", name: "아이오닉 6", time: "즉시 출고", note: "보유재고 활용 시 즉시 출고 (N 포함)" },
+      { cat: "commercial", name: "아이오닉 9", time: "약 3주", note: "신규 대형 플래그십 EV" },
+      { cat: "commercial", name: "넥쏘 (NEXO)", time: "약 3주", note: "수소전기 · 보유재고 활용 시 즉시 출고" },
+      { cat: "commercial", name: "스타리아", time: "3주 / 1~4개월", note: "LPi·HEV 3주 / EV 승용 1~2개월, 승합 3~4개월" },
+      { cat: "commercial", name: "ST1", time: "약 1.5개월", note: "26MY 보유 재고 즉시 출고 가능" },
+      { cat: "commercial", name: "포터 II", time: "약 3주", note: "LPDi 무이자(36~60개월) / EV 부담 DOWN(2.8%)" }
+    ];
+
+    const tbody = document.getElementById("delBody");
+    function renderDelivery(filter) {
+      const list = filter === "all" ? deliveries : deliveries.filter(d => d.cat === filter);
+      tbody.innerHTML = list.map(d => `
+        <tr>
+          <td><strong>${d.name}</strong></td>
+          <td class="del-time">${d.time}</td>
+          <td class="del-note">${d.note}</td>
+        </tr>
+      `).join("");
+    }
+    renderDelivery("all");
+
+    document.getElementById("delTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      renderDelivery(btn.dataset.cat);
+    });
+
+    // Letter Carousel
+    const letterSlider = document.getElementById("letterSlider");
+    const letterDots = document.querySelectorAll(".letter-dot");
+    const letterPrev = document.getElementById("letterPrev");
+    const letterNext = document.getElementById("letterNext");
+
+    function updateLetterDots() {
+      if (!letterSlider) return;
+      const cardWidth = letterSlider.offsetWidth;
+      const index = Math.round(letterSlider.scrollLeft / cardWidth);
+      letterDots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+      });
+      if (letterPrev) letterPrev.disabled = index === 0;
+      if (letterNext) letterNext.disabled = index >= letterDots.length - 1;
+    }
+
+    if (letterSlider) {
+      letterSlider.addEventListener("scroll", updateLetterDots, { passive: true });
+      letterDots.forEach(dot => {
+        dot.addEventListener("click", () => {
+          const idx = parseInt(dot.dataset.idx, 10);
+          letterSlider.scrollTo({ left: idx * letterSlider.offsetWidth, behavior: "smooth" });
+        });
+      });
+      if (letterPrev) {
+        letterPrev.addEventListener("click", () => {
+          letterSlider.scrollBy({ left: -letterSlider.offsetWidth, behavior: "smooth" });
+        });
+      }
+      if (letterNext) {
+        letterNext.addEventListener("click", () => {
+          letterSlider.scrollBy({ left: letterSlider.offsetWidth, behavior: "smooth" });
+        });
+      }
+    }
+
+    document.getElementById("quoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("qName").value.trim();
+      const phone = document.getElementById("qPhone").value.trim();
+      const model = document.getElementById("qModel").value.trim();
+      const method = document.getElementById("qMethod").value;
+      const region = document.getElementById("qRegion").value.trim() || "-";
+      const note = document.getElementById("qNote").value.trim() || "-";
+      const summary = `[차도남 견적 신청]\n성함: ${name}\n연락처: ${phone}\n관심 차종: ${model}\n구매 방식: ${method}\n지역: ${region}\n메모: ${note}`;
+
+      const box = document.getElementById("formResult");
+      box.style.display = "block";
+      box.innerHTML = `
+        <div style="margin-bottom:8px;">
+          <strong>${name}님, 견적 신청 내용이 정리되었습니다.</strong><br />
+          아래 내용을 길게 눌러 복사하신 뒤 오픈채팅에 붙여넣어 주세요.
+        </div>
+        <pre style="margin:0 0 10px;padding:10px;border-radius:6px;background:#fff;border:1px solid #CBD5E1;font-family:inherit;font-size:12.5px;line-height:1.55;white-space:pre-wrap;user-select:text;-webkit-user-select:text;">${summary}</pre>
+        <a href="https://open.kakao.com/o/sbHZ2KZi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:6px;background:#FEE500;color:#191919;font-weight:700;font-size:13.5px;text-decoration:none;">
+          카카오톡 오픈채팅 열기 →
+        </a>
+      `;
+    });
+  </script>
+</body>
+</html>

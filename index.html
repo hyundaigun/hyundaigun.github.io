@@ -724,6 +724,55 @@
       white-space: nowrap;
     }
     .yt-channel-badge svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .yt-creator-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      margin: 14px 0 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+    .yt-creator-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .yt-creator-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--navy);
+      flex-shrink: 0;
+    }
+    .yt-creator-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .yt-creator-handle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      background: rgba(0, 44, 95, 0.08);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .yt-creator-sub {
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 3px;
+    }
     .video-list {
       border-top: 1px solid var(--line);
     }
@@ -1159,7 +1208,7 @@
             <em>바로 보기 →</em>
           </button>
           <button type="button" class="quick-card" data-nav="wiki">
-            <div><strong>차량백과 영상</strong><span>실제 운행 기능 짧은 정리</span></div>
+            <div><strong>차량백과 영상</strong><span>차도남 ▪ 임승건 직접 제작 쇼츠</span></div>
             <em>바로 보기 →</em>
           </button>
           <button type="button" class="quick-card" data-nav="location">
@@ -1354,11 +1403,20 @@
         <h2 class="sec-title">차도남의 현대적인 차량백과</h2>
         <button type="button" class="back-home-btn" data-nav="home">← 홈으로</button>
       </div>
-      <div class="yt-sec-head" style="margin-top: 8px;">
-        <p class="sec-sub" style="margin-top:0;">실제 운행에 바로 도움 되는 기능만 짧게 정리했습니다.</p>
+      <div class="yt-creator-card">
+        <div class="yt-creator-left">
+          <img class="yt-creator-avatar" src="profile.jpg" alt="임승건 차장" />
+          <div>
+            <div class="yt-creator-title">
+              <span>차도남 ▪ 임승건</span>
+              <span class="yt-creator-handle">@HYUNDAIGUN</span>
+            </div>
+            <div class="yt-creator-sub">임승건 차장이 직접 기획·제작하는 차량 기능 쇼츠 채널입니다.</div>
+          </div>
+        </div>
         <a class="yt-channel-badge" href="https://www.youtube.com/@HYUNDAIGUN" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
-          YouTube 바로가기
+          내 채널 바로가기 →
         </a>
       </div>
       <div class="video-list">

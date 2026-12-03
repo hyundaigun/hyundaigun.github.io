@@ -1138,8 +1138,10 @@
       }
     }
 
-    document.getElementById("quoteForm").addEventListener("submit", (e) => {
+    document.getElementById("quoteForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
       const name = document.getElementById("qName").value.trim();
       const phone = document.getElementById("qPhone").value.trim();
       const model = document.getElementById("qModel").value.trim();
@@ -1151,17 +1153,68 @@
       const summary = `[차도남 견적 신청]\n성함: ${name}\n연락처: ${phone}\n관심 차종: ${model}\n구매 방식: ${method}${regionLine}\n메모: ${note}`;
 
       const box = document.getElementById("formResult");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "접수 중...";
+      }
+
+      let sent = false;
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/limseungun88@naver.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `[차도남 견적] ${model} · ${name}`,
+            _template: "table",
+            _captcha: "false",
+            성함: name,
+            연락처: phone,
+            관심차종: model,
+            구매방식: method,
+            ...(region ? { 지역: region } : {}),
+            문의내용: note
+          })
+        });
+        if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (data.success === "true" || data.success === true || res.status === 200) {
+            sent = true;
+          }
+        }
+      } catch (err) {}
+
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "견적 신청하기";
+      }
+
       box.style.display = "block";
-      box.innerHTML = `
-        <div style="margin-bottom:8px;">
-          <strong>${name}님, 견적 신청 내용이 정리되었습니다.</strong><br />
-          아래 내용을 길게 눌러 복사하신 뒤 오픈채팅에 붙여넣어 주세요.
-        </div>
-        <pre style="margin:0 0 10px;padding:10px;border-radius:6px;background:#fff;border:1px solid #CBD5E1;font-family:inherit;font-size:12.5px;line-height:1.55;white-space:pre-wrap;user-select:text;-webkit-user-select:text;">${summary}</pre>
-        <a href="https://open.kakao.com/o/sbHZ2KZi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:6px;background:#FEE500;color:#191919;font-weight:700;font-size:13.5px;text-decoration:none;">
-          카카오톡 오픈채팅 열기 →
-        </a>
-      `;
+      if (sent) {
+        form.reset();
+        box.innerHTML = `
+          <div style="margin-bottom:10px;">
+            <strong>${name}님, 견적 신청이 정상 접수되었습니다!</strong><br />
+            임승건 차장이 확인 후 빠르게 연락드리겠습니다. (상담 시간 09:00 ~ 21:00)
+          </div>
+          <a href="https://open.kakao.com/o/sbHZ2KZi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:6px;background:#FEE500;color:#191919;font-weight:700;font-size:13.5px;text-decoration:none;">
+            카카오톡 오픈채팅으로 바로 대화하기 →
+          </a>
+        `;
+      } else {
+        box.innerHTML = `
+          <div style="margin-bottom:8px;">
+            <strong>${name}님, 견적 신청 내용이 정리되었습니다.</strong><br />
+            아래 내용을 길게 눌러 복사하신 뒤 오픈채팅에 붙여넣어 주세요.
+          </div>
+          <pre style="margin:0 0 10px;padding:10px;border-radius:6px;background:#fff;border:1px solid #CBD5E1;font-family:inherit;font-size:12.5px;line-height:1.55;white-space:pre-wrap;user-select:text;-webkit-user-select:text;">${summary}</pre>
+          <a href="https://open.kakao.com/o/sbHZ2KZi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:6px;background:#FEE500;color:#191919;font-weight:700;font-size:13.5px;text-decoration:none;">
+            카카오톡 오픈채팅 열기 →
+          </a>
+        `;
+      }
     });
   </script>
 </body>

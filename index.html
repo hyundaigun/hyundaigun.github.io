@@ -711,10 +711,32 @@
     }
     .footer-links a:hover { color: #FFFFFF; }
     .footer-sep { color: #4B5563; font-size: 11px; }
+    .footer-mid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
     .footer-copy {
       font-size: 11.5px;
       color: #D1D5DB;
       letter-spacing: 0.03em;
+    }
+    .family-select {
+      background: #1C1B1B;
+      color: #D1D5DB;
+      border: 1px solid #4B5563;
+      border-radius: 2px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      min-width: 170px;
+    }
+    .family-select:focus {
+      outline: none;
+      border-color: #9CA3AF;
     }
     .footer-meta {
       margin-top: 14px;
@@ -1120,7 +1142,15 @@
           <a href="tel:0806006000">현대자동차 고객센터 : 080-600-6000</a>
         </div>
       </div>
-      <div class="footer-copy">COPYRIGHT © 2026 CHADONAM LIM SEUNGGUN. ALL RIGHTS RESERVED.</div>
+      <div class="footer-mid">
+        <div class="footer-copy">COPYRIGHT © 2026 CHADONAM LIM SEUNGGUN. ALL RIGHTS RESERVED.</div>
+        <select id="familySite" class="family-select" aria-label="Family site">
+          <option value="">Family site</option>
+          <option value="https://www.hyundai.com/kr/ko/e">현대자동차 공식 홈페이지</option>
+          <option value="https://www.genesis.com/kr/ko/main.html">제네시스 공식 홈페이지</option>
+          <option value="https://blog.naver.com/view_h">현대자동차 공식 네이버 블로그</option>
+        </select>
+      </div>
       <div class="footer-meta">
         <div>현대자동차 수원 세류대리점 영업3팀 임승건 차장 · 경기도 수원시 권선구 권선로 550 · 상담시간 매일 09:00 ~ 21:00</div>
         <div><a href="https://www.hyundaigun.com">https://www.hyundaigun.com</a></div>
@@ -1216,6 +1246,14 @@
         });
       }
     }
+
+    document.getElementById("familySite").addEventListener("change", (e) => {
+      const url = e.target.value;
+      if (url) {
+        window.open(url, "_blank", "noopener");
+        e.target.value = "";
+      }
+    });
 
     document.getElementById("quoteForm").addEventListener("submit", async (e) => {
       e.preventDefault();

@@ -1144,9 +1144,11 @@
       const phone = document.getElementById("qPhone").value.trim();
       const model = document.getElementById("qModel").value.trim();
       const method = document.getElementById("qMethod").value;
-      const region = document.getElementById("qRegion").value.trim() || "-";
+      const regionEl = document.getElementById("qRegion");
+      const region = regionEl ? regionEl.value.trim() : "";
       const note = document.getElementById("qNote").value.trim() || "-";
-      const summary = `[차도남 견적 신청]\n성함: ${name}\n연락처: ${phone}\n관심 차종: ${model}\n구매 방식: ${method}\n지역: ${region}\n메모: ${note}`;
+      const regionLine = region ? `\n지역: ${region}` : "";
+      const summary = `[차도남 견적 신청]\n성함: ${name}\n연락처: ${phone}\n관심 차종: ${model}\n구매 방식: ${method}${regionLine}\n메모: ${note}`;
 
       const box = document.getElementById("formResult");
       box.style.display = "block";

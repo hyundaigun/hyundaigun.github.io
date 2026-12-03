@@ -1151,7 +1151,7 @@
         <p class="sec-sub">필요한 메뉴를 누르시면 해당 화면만 깔끔하게 열립니다.</p>
         <div class="quick-grid">
           <button type="button" class="quick-card" data-nav="about">
-            <div><strong>차도남 소개</strong><span id="careerYears">16년 차 영업 철학·약속</span></div>
+            <div><strong>차도남 소개</strong><span id="careerYears">17년 차 영업 철학·약속</span></div>
             <em>바로 보기 →</em>
           </button>
           <button type="button" class="quick-card" data-nav="delivery">
@@ -1810,10 +1810,10 @@
       updateDelivStatus();
     }
 
-    // Auto-update career years from 2010 (2026 -> 16년 차, 2027 -> 17년 차)
+    // Auto-update career years from 2010 (2026 -> 17년 차, 2027 -> 18년 차)
     const careerEl = document.getElementById("careerYears");
     if (careerEl) {
-      const yrs = Math.max(16, new Date().getFullYear() - 2010);
+      const yrs = Math.max(17, new Date().getFullYear() - 2010 + 1);
       careerEl.textContent = `${yrs}년 차 영업 철학·약속`;
     }
   </script>

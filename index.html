@@ -1160,27 +1160,26 @@
 
       let sent = false;
       try {
-        const res = await fetch("https://formspree.io/f/mvkaeewe", {
+        const nowStr = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
+        const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
+            "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            _subject: `[차도남 견적] ${model} · ${name}`,
-            성함: name,
-            연락처: phone,
-            관심차종: model,
-            구매방식: method,
-            ...(region ? { 지역: region } : {}),
-            문의내용: note
+            service_id: "service_zyk1n3n",
+            template_id: "template_5cs0lwh",
+            user_id: "u3-RF-0--uw_wAQ5Y",
+            template_params: {
+              name: name,
+              model: model,
+              time: nowStr,
+              message: summary
+            }
           })
         });
         if (res.ok) {
-          const data = await res.json().catch(() => ({}));
-          if (data.ok === true || res.status === 200) {
-            sent = true;
-          }
+          sent = true;
         }
       } catch (err) {}
 

@@ -671,12 +671,63 @@
     .faq-item.open .faq-a { display: block; }
 
     footer {
-      padding: 26px 20px;
-      text-align: center;
+      background: #1C1B1B;
+      color: #9CA3AF;
+      padding: 34px 20px calc(34px + env(safe-area-inset-bottom));
       font-size: 12.5px;
-      color: var(--sub);
-      border-top: 1px solid var(--line);
       line-height: 1.75;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .footer-logo {
+      height: 22px;
+      width: auto;
+      opacity: 0.92;
+      display: block;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      color: #D1D5DB;
+    }
+    .footer-links a {
+      color: #D1D5DB;
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: #FFFFFF; }
+    .footer-sep { color: #4B5563; font-size: 11px; }
+    .footer-copy {
+      font-size: 11.5px;
+      color: #D1D5DB;
+      letter-spacing: 0.03em;
+    }
+    .footer-meta {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 12px;
+      color: #8E95A2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+    .footer-meta a {
+      color: #D1D5DB;
+      text-decoration: none;
     }
 
     @media (min-width: 760px) {
@@ -1046,11 +1097,28 @@
   </div>
 
   <footer>
-    <div style="font-weight:600; color:var(--ink); margin-bottom:4px;">현대자동차 수원 세류대리점 영업3팀 임승건 차장</div>
-    <div>경기도 수원시 권선구 권선로 550</div>
-    <div>상담시간 매일 09:00 ~ 21:00</div>
-    <div style="margin-top:10px; font-size:12px; color:#9CA3AF; letter-spacing:0.01em;">
-      <a href="https://www.hyundaigun.com" style="color:inherit; text-decoration:none;">https://www.hyundaigun.com</a> · © 임승건
+    <div class="footer-inner">
+      <div class="footer-top">
+        <img class="footer-logo" src="hyundai-logo-white.png" alt="HYUNDAI" />
+        <div class="footer-links">
+          <a href="#about">소개</a>
+          <span class="footer-sep">|</span>
+          <a href="#quote">견적 문의</a>
+          <span class="footer-sep">|</span>
+          <a href="#wiki">차량백과</a>
+          <span class="footer-sep">|</span>
+          <a href="#location">오시는 길</a>
+          <span class="footer-sep">|</span>
+          <a href="#delivery">12월 납기</a>
+          <span class="footer-sep">|</span>
+          <a href="https://www.youtube.com/@HYUNDAIGUN" target="_blank" rel="noopener">유튜브</a>
+        </div>
+      </div>
+      <div class="footer-copy">COPYRIGHT © 2026 CHADONAM LIM SEUNGGUN. ALL RIGHTS RESERVED.</div>
+      <div class="footer-meta">
+        <div>현대자동차 수원 세류대리점 영업3팀 임승건 차장 · 경기도 수원시 권선구 권선로 550 · 상담시간 매일 09:00 ~ 21:00</div>
+        <div><a href="https://www.hyundaigun.com">https://www.hyundaigun.com</a></div>
+      </div>
     </div>
   </footer>
 

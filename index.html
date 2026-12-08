@@ -947,19 +947,22 @@
     .faq-a {
       max-height: 0;
       overflow: hidden;
+      visibility: hidden;
       padding: 0 4px;
       font-size: 13.8px;
       line-height: 1.7;
       color: var(--sub);
       opacity: 0;
-      transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.25s ease;
+      transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.25s ease, visibility 0s linear 0.3s;
     }
     .faq-item.open .faq-a {
+      visibility: visible;
       padding-bottom: 15px;
       opacity: 1;
+      transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.25s ease, visibility 0s;
     }
     /* JS가 없어도 질문과 답이 모두 보이도록 */
-    .no-js .faq-a { max-height: none; opacity: 1; padding-bottom: 15px; }
+    .no-js .faq-a { max-height: none; opacity: 1; visibility: visible; padding-bottom: 15px; }
     .no-js .faq-q span { display: none; }
 
     footer {

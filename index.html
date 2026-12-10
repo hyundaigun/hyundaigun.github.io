@@ -411,6 +411,63 @@
       letter-spacing: -0.02em;
     }
 
+    /* Hero scene — PC 시안 (배경 차량 실사 + 인물 누끼) */
+    .hero-scene, .hero-person, .hero-sign { display: none; }
+
+    /* 출고 사진 크게 보기 */
+    .deliv-card { cursor: zoom-in; }
+    .deliv-card img { transition: transform 0.35s ease; }
+    .deliv-card:hover img { transform: scale(1.03); }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 10, 18, 0.93);
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox figure {
+      margin: 0;
+      max-width: min(1180px, 94vw);
+      text-align: center;
+    }
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 82vh;
+      width: auto;
+      margin: 0 auto;
+      border-radius: 4px;
+      background: #0F172A;
+    }
+    .lightbox figcaption {
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #E5E7EB;
+      letter-spacing: -0.01em;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lightbox-close:hover { background: rgba(255, 255, 255, 0.16); }
+    body.lightbox-open { overflow: hidden; }
+
     /* Sections */
     .sec {
       padding: 40px 0;
@@ -1115,6 +1172,182 @@
       .price-banners { grid-template-columns: 1fr 1fr; }
       .two-col { grid-template-columns: 1fr 1fr; }
     }
+
+    /* ===== PC 전용 시안 (min-width: 860px) ===== */
+    @media (min-width: 860px) {
+      .header-inner { max-width: 1160px; padding: 12px 24px; }
+      .wrap { max-width: 1160px; padding: 0 24px; }
+
+      .hero-band { position: relative; overflow: hidden; }
+      .hero-band.page-view.active {
+        display: flex;
+        align-items: stretch;
+        min-height: 560px;
+        padding: 0;
+        background: #00132A;
+      }
+      .hero-band > .wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+      }
+
+      .hero-scene {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      .hero-scene img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 74% 56%;
+        filter: brightness(0.94) contrast(1.04) saturate(0.85) blur(1px);
+        transform: scale(1.42);
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(0,13,30,0.985) 0%, rgba(0,16,34,0.96) 28%, rgba(0,17,36,0.86) 44%, rgba(0,18,38,0.52) 60%, rgba(0,14,30,0.24) 76%, rgba(0,10,24,0.44) 100%),
+          radial-gradient(58% 78% at 80% 58%, rgba(0,14,30,0) 0%, rgba(0,14,30,0.35) 62%, rgba(0,10,24,0.72) 100%),
+          linear-gradient(0deg, #001226 0%, rgba(0,18,38,0.45) 18%, rgba(0,18,38,0) 46%),
+          linear-gradient(180deg, rgba(0,9,20,0.55) 0%, rgba(0,9,20,0) 30%);
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 620px) 1fr;
+        gap: 0;
+        position: relative;
+        z-index: 2;
+        width: 100%;
+      }
+      .hero-label {
+        color: #9FBFE2;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+        margin-bottom: 14px;
+      }
+      .hero-band h1 {
+        font-size: 42px;
+        line-height: 1.34;
+        letter-spacing: -0.035em;
+        margin-bottom: 16px;
+      }
+      .hero-desc {
+        font-size: 15.5px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.82);
+        margin-bottom: 16px;
+      }
+      .hero-hours { font-size: 13.5px; color: #A9C6E4; margin-bottom: 26px; }
+      .hero-band .actions { grid-template-columns: none; display: flex; gap: 9px; }
+      .hero-band .btn { padding: 12px 20px; font-size: 14px; }
+
+      .hero-person {
+        display: block;
+        position: absolute;
+        right: 8px;
+        bottom: 0;
+        height: 380px;
+        width: auto;
+        z-index: 1;
+        filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+        -webkit-mask-image: linear-gradient(to bottom, #000 94%, rgba(0, 0, 0, 0) 100%);
+        mask-image: linear-gradient(to bottom, #000 94%, rgba(0, 0, 0, 0) 100%);
+      }
+
+      .hero-grid > .profile-box { display: none; }
+      .hero-sign {
+        display: block;
+        margin-top: 34px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        max-width: 430px;
+      }
+      .hero-sign-name {
+        font-size: 19px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.02em;
+      }
+      .hero-sign-name span {
+        font-size: 13px;
+        font-weight: 600;
+        color: #A8C8EE;
+        margin-left: 7px;
+        letter-spacing: 0;
+      }
+      .hero-sign-meta {
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.76);
+        margin-top: 5px;
+      }
+      .hero-sign-tag {
+        font-size: 15px;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin-top: 11px;
+        padding-left: 13px;
+        border-left: 2px solid rgba(160, 198, 236, 0.55);
+        letter-spacing: -0.005em;
+        line-height: 1.45;
+      }
+    }
+
+    /* 노트북 폭(860~1099px)에서는 인물·제목을 한 단계 줄여 겹치지 않게 */
+    @media (min-width: 860px) and (max-width: 1099px) {
+      .hero-band { min-height: 500px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) 290px; }
+      .hero-band h1 { font-size: 33px; }
+      .hero-desc { font-size: 14.5px; }
+      .hero-person { height: 330px; right: 0; }
+      .hero-sign { margin-top: 24px; padding-top: 14px; }
+    }
+  
+    /* ===== GV90 v5 시안 (arch) ===== */
+    @media (min-width: 860px) {
+      .hero-scene img {
+        object-position: 50% 50%;
+        filter: brightness(0.98) contrast(1.08) saturate(0.66) blur(1.1px);
+        transform: scale(1.0);
+      }
+      .hero-scrim {
+        background:
+          linear-gradient(120deg, rgba(0,18,40,0.18) 0%, rgba(0,16,36,0.12) 55%, rgba(0,14,32,0.18) 100%),
+          linear-gradient(90deg, rgba(0,13,30,0.975) 0%, rgba(0,16,34,0.93) 24%, rgba(0,17,36,0.74) 40%, rgba(0,18,38,0.34) 56%, rgba(0,14,30,0.10) 72%, rgba(0,10,24,0.40) 100%),
+          radial-gradient(58% 78% at 80% 58%, rgba(0,14,30,0) 0%, rgba(0,14,30,0.22) 62%, rgba(0,10,24,0.56) 100%),
+          linear-gradient(0deg, rgba(0,18,38,0.46) 0%, rgba(0,18,38,0.05) 15%, rgba(0,18,38,0) 36%),
+          linear-gradient(180deg, rgba(0,9,20,0.52) 0%, rgba(0,9,20,0.10) 30%, rgba(0,9,20,0) 50%);
+      }
+    }
+  
+    /* ===== GV90 v6 시안 (arch · 앞태 노출 + 인물 톤 일체감) ===== */
+    @media (min-width: 860px) {
+      .hero-scene img {
+        object-position: 50% 50%;
+        filter: brightness(0.98) contrast(1.08) saturate(0.66);
+        transform: scale(1.0);
+      }
+      .hero-person {
+        height: 385px;
+        right: -120px;
+        filter: brightness(1.02) contrast(1.02) drop-shadow(0 14px 34px rgba(0, 0, 0, 0.55));
+        -webkit-mask-image: linear-gradient(to bottom, #000 90%, rgba(0, 0, 0, 0.55) 97%, rgba(0, 0, 0, 0) 100%);
+        mask-image: linear-gradient(to bottom, #000 90%, rgba(0, 0, 0, 0.55) 97%, rgba(0, 0, 0, 0) 100%);
+      }
+    }
+    /* 1200~1439px: 인물이 프레임 밖으로 너무 나가지 않게 */
+    @media (min-width: 1200px) and (max-width: 1439px) {
+      .hero-person { height: 366px; right: -20px; }
+    }
+    /* 860~1199px: 인물을 프레임 밖으로 밀지 않는다 */
+    @media (min-width: 860px) and (max-width: 1199px) {
+      .hero-person { height: 331px; right: -6px; }
+    }
+
   </style>
   <script type="application/ld+json">
   {
@@ -1211,6 +1444,10 @@
   </header>
 
   <section class="hero-band page-view active" data-page="home">
+    <div class="hero-scene" aria-hidden="true">
+      <img src="hero-gv90/hero-arch-v6.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="hero-scrim"></div>
+    </div>
     <div class="wrap">
       <div class="hero-grid">
         <div>
@@ -1232,6 +1469,11 @@
               유튜브 보기
             </a>
           </div>
+          <div class="hero-sign">
+            <div class="hero-sign-name">임승건<span>차장</span></div>
+            <div class="hero-sign-meta">현대자동차 수원 세류대리점 영업3팀 · 010-4645-5432</div>
+            <div class="hero-sign-tag">2010년부터 현대자동차 한 길만</div>
+          </div>
         </div>
         <div class="profile-box">
           <img src="profile.jpg" alt="임승건 차장" />
@@ -1243,6 +1485,7 @@
           </div>
         </div>
       </div>
+      <img class="hero-person" src="profile-nobg-v6.png" alt="임승건 차장" loading="lazy" decoding="async" />
     </div>
   </section>
 
@@ -1764,6 +2007,14 @@
     </div>
   </footer>
 
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="출고 사진 크게 보기">
+    <button class="lightbox-close" type="button" id="lightboxClose" aria-label="닫기">×</button>
+    <figure>
+      <img id="lightboxImg" alt="" />
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
+
   <script>
     const deliveries = [
       // 현대 승용 · SUV
@@ -2037,6 +2288,43 @@
         });
       }
       updateDelivStatus();
+    }
+
+    // 출고 사진 크게 보기 (라이트박스)
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCap = document.getElementById("lightboxCap");
+    const lightboxClose = document.getElementById("lightboxClose");
+    if (lightbox && delivSlider) {
+      const closeLightbox = () => {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("lightbox-open");
+      };
+      delivSlider.querySelectorAll(".deliv-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const img = card.querySelector("img");
+          if (!img) return;
+          lightboxImg.src = img.getAttribute("src");
+          lightboxImg.alt = img.getAttribute("alt") || "";
+          const name = card.querySelector(".deliv-name");
+          const sub = card.querySelector(".deliv-sub");
+          lightboxCap.textContent = [name && name.textContent, sub && sub.textContent]
+            .filter(Boolean)
+            .join(" · ");
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+          document.body.classList.add("lightbox-open");
+          if (lightboxClose) lightboxClose.focus();
+        });
+      });
+      if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+      });
     }
 
     // Auto-update career years from 2010 (2026 -> 17년 차, 2027 -> 18년 차)

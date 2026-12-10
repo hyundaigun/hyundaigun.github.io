@@ -1334,7 +1334,8 @@
       .hero-person {
         height: 385px;
         right: -120px;
-        filter: brightness(1.02) contrast(1.02) drop-shadow(0 14px 34px rgba(0, 0, 0, 0.55));
+        /* 인물 톤은 이미지에 구워 둠(밝기·대비·샤프닝) — CSS에서 밝기를 더 낮추지 않는다 */
+        filter: contrast(1.02) drop-shadow(0 14px 34px rgba(0, 0, 0, 0.55));
         -webkit-mask-image: linear-gradient(to bottom, #000 90%, rgba(0, 0, 0, 0.55) 97%, rgba(0, 0, 0, 0) 100%);
         mask-image: linear-gradient(to bottom, #000 90%, rgba(0, 0, 0, 0.55) 97%, rgba(0, 0, 0, 0) 100%);
       }
@@ -1485,7 +1486,7 @@
           </div>
         </div>
       </div>
-      <img class="hero-person" src="profile-nobg-v6.png" alt="임승건 차장" loading="lazy" decoding="async" />
+      <img class="hero-person" src="profile-nobg-v7.png" alt="임승건 차장" loading="lazy" decoding="async" />
     </div>
   </section>
 

@@ -1349,6 +1349,20 @@
       .hero-person { height: 331px; right: -6px; }
     }
 
+
+    /* ===== v8: 우측 배경 이음새 제거 + 인물을 차 뒤 마당으로 ===== */
+    @media (min-width: 860px) {
+      /* 인물 기준점을 .wrap → .hero-band 로: 폭이 달라져도 항상 프레임 오른쪽 끝 기준 */
+      .hero-band > .wrap { position: static; }
+      .hero-person {
+        height: 330px;
+        right: 4px;
+      }
+    }
+    /* 좁은 PC 폭: 배경을 오른쪽 기준으로 크롭해 차 뒤와 인물 사이 간격을 유지 */
+    @media (min-width: 860px) and (max-width: 1439px) {
+      .hero-scene img { object-position: 100% 50%; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -1446,7 +1460,7 @@
 
   <section class="hero-band page-view active" data-page="home">
     <div class="hero-scene" aria-hidden="true">
-      <img src="hero-gv90/hero-arch-v6.jpg" alt="" loading="lazy" decoding="async" />
+      <img src="hero-gv90/hero-arch-v8.jpg" alt="" loading="lazy" decoding="async" />
       <div class="hero-scrim"></div>
     </div>
     <div class="wrap">

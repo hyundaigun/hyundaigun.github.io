@@ -1638,7 +1638,9 @@
       .promo-alert em { margin-left: 0; }
 
       .del-toolbar { display: block; }
-      .tabs { flex-wrap: wrap; overflow: visible; row-gap: 6px; width: 100%; }
+      .tabs { flex-wrap: wrap; overflow: visible; row-gap: 6px; width: 100%; gap: 4px; }
+      /* 시스템 폰트 환경에서도 탭 4개가 360~390px 한 줄에 들어가도록 */
+      .del-toolbar .tab { padding: 6px 9px; font-size: 12.2px; }
       .del-table col.col-name { width: 25%; }
       .del-table col.col-trim { width: 23%; }
       .del-table col.col-time { width: 20%; }

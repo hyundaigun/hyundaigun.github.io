@@ -51,15 +51,15 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: #FFFFFF;
-      color: var(--ink);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      background: #030E1C;
+      color: #ffffff;
+      border-bottom: 1px solid #182a44;
     }
     .header-inner {
+      --hpad: 11px;
       max-width: 980px;
       margin: 0 auto;
-      padding: 11px 16px;
+      padding: var(--hpad) 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,7 +71,7 @@
       gap: 7px;
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--navy);
+      color: #e2e8f0;
       min-width: 0;
       white-space: nowrap;
     }
@@ -81,10 +81,15 @@
       display: block;
       flex-shrink: 0;
     }
-    .logo-sep { color: #9CA3AF; font-weight: 400; flex-shrink: 0; }
+    .logo-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
     .logo-sub {
       font-weight: 700;
-      color: var(--ink);
+      color: #e2e8f0;
       font-size: 13px;
       white-space: nowrap;
     }
@@ -93,48 +98,49 @@
       gap: 28px;
       font-size: 14.5px;
       font-weight: 600;
-      color: var(--ink);
+      color: #a5b4c8;
     }
-    .nav a { transition: color 0.15s; }
-    .nav a:hover, .nav a.active { color: var(--navy); }
-    .nav a.active {
-      position: relative;
-    }
+    .nav a { position: relative; transition: color 0.15s; }
+    .nav a:hover, .nav a.active { color: #ffffff; }
     .nav a.active::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -18px;
+      bottom: -1px;
       height: 2.5px;
-      background: var(--navy);
-      border-radius: 2px;
+      background: #ffffff;
     }
     .mobile-nav {
       display: flex;
-      gap: 6px;
+      gap: 0;
       overflow-x: auto;
-      padding: 8px 14px 10px;
-      border-top: 1px solid var(--line);
-      background: #fff;
+      padding: 0 10px;
+      border-top: 0;
+      background: #030E1C;
       scrollbar-width: none;
     }
     .mobile-nav::-webkit-scrollbar { display: none; }
     .mobile-nav a {
       flex-shrink: 0;
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
+      position: relative;
+      padding: 5px 6px 9px;
+      font-size: 12.2px;
       font-weight: 600;
-      color: var(--sub);
-      background: var(--bg-soft);
-      border: 1px solid var(--line);
+      color: #a5b4c8;
       white-space: nowrap;
     }
     .mobile-nav a.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
+      color: #ffffff;
+    }
+    .mobile-nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: -1px;
+      height: 2px;
+      background: #ffffff;
     }
     .page-view { display: none; }
     .page-view.active { display: block; }
@@ -301,14 +307,17 @@
     }
     .back-home-btn:hover { color: var(--navy); border-color: var(--navy); }
     .header-btn {
-      background: var(--navy);
-      color: #fff;
+      background: transparent;
+      color: #ffffff;
       font-size: 13px;
       font-weight: 600;
       padding: 7px 13px;
-      border-radius: 4px;
+      border: 1px solid #94aac6;
+      border-radius: 0;
       white-space: nowrap;
+      transition: background 0.15s;
     }
+    .header-btn:hover { background: rgba(255, 255, 255, 0.12); }
 
     .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
 
@@ -1151,7 +1160,14 @@
       .logo img { height: 21px; }
       .logo-sub { font-size: 15px; }
       .header-btn { padding: 8px 15px; font-size: 13.5px; }
-      .nav { display: flex; }
+      .nav {
+        display: flex;
+        align-self: stretch;
+        align-items: stretch;
+        gap: 16px;
+        margin: calc(var(--hpad) * -1) 0;
+      }
+      .nav a { display: flex; align-items: center; white-space: nowrap; }
       .mobile-nav { display: none; }
       .process-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
       .deliv-card { flex: 0 0 calc((100% - 24px) / 3); }
@@ -1175,7 +1191,8 @@
 
     /* ===== PC 전용 시안 (min-width: 860px) ===== */
     @media (min-width: 860px) {
-      .header-inner { max-width: 1160px; padding: 12px 24px; }
+      .header-inner { --hpad: 12px; max-width: 1160px; padding: var(--hpad) 24px; }
+      .nav { gap: 28px; }
       .wrap { max-width: 1160px; padding: 0 24px; }
 
       .hero-band { position: relative; overflow: hidden; }
@@ -1738,8 +1755,8 @@
   <header class="header">
     <div class="header-inner">
       <a class="logo" href="#home" data-nav="home">
-        <img src="hyundai-logo.png" alt="HYUNDAI" />
-        <span class="logo-sep">×</span>
+        <img src="hyundai-logo-white.png" alt="HYUNDAI" />
+        <span class="logo-sep" aria-hidden="true"></span>
         <span class="logo-sub">차도남의 차량백과</span>
       </a>
       <nav class="nav" id="desktopNav">

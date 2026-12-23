@@ -436,53 +436,44 @@ a { color: inherit; text-decoration: none; }
 .cta-btn-home { background: #fff; border-color: #D1D5DB; color: var(--ink); }
 .cta-note { margin-top: 12px; font-size: 12.3px; color: #7A8391; }
 
-/* ---------- 차량백과 (wiki) ---------- */
+/* ---------- 차량백과 (wiki) — 채널 슬림 바 ---------- */
 .yt-creator-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 16px 18px;
+  gap: 6px 12px;
+  padding: 0 2px 10px;
   margin: 0 0 18px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
 }
-.yt-creator-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.yt-creator-avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  border: 2px solid var(--navy);
-  flex-shrink: 0;
-}
-.yt-creator-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 15px; font-weight: 800; color: var(--ink); }
+.yt-creator-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.yt-creator-icon { width: 18px; height: 18px; flex-shrink: 0; }
+.yt-creator-title { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .yt-creator-handle {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: var(--navy);
-  background: rgba(0, 44, 95, 0.08);
-  padding: 2px 7px;
+  color: #5A6577;
+  background: rgba(0, 44, 95, 0.06);
+  padding: 1px 6px;
   border-radius: 4px;
-}
-.yt-creator-sub { font-size: 13px; color: var(--sub); margin-top: 3px; }
-.yt-channel-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 11px;
-  border-radius: 6px;
-  background: #FFF1F2;
-  border: 1px solid #FECDD3;
-  color: #D90429;
-  font-size: 12.5px;
-  font-weight: 700;
   white-space: nowrap;
 }
-.yt-channel-badge svg { width: 15px; height: 15px; flex-shrink: 0; }
+.yt-channel-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid #D5DBE3;
+  border-radius: 6px;
+  background: #fff;
+  color: #3B4656;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+.yt-channel-link:hover { border-color: var(--navy); color: var(--navy); }
 
 .ep-intro { font-size: 14px; color: var(--sub); line-height: 1.75; margin: 0 0 20px; max-width: 78ch; }
 .ep-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -666,4 +657,12 @@ footer {
   .del-legend { display: none; }
   .qa-q { font-size: 15.5px; }
   .qa-a { font-size: 13.6px; padding-left: 22px; }
+}
+@media (max-width: 359px) {
+  .yt-creator-card { gap: 6px 8px; }
+  .yt-creator-left { gap: 5px; }
+  .yt-creator-icon { width: 16px; height: 16px; }
+  .yt-creator-title { font-size: 13px; }
+  .yt-creator-handle { font-size: 10.5px; padding: 1px 5px; }
+  .yt-channel-link { padding: 3px 8px; font-size: 11.5px; }
 }

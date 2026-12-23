@@ -1762,8 +1762,8 @@
       <nav class="nav" id="desktopNav">
         <a href="#home" data-nav="home" class="active">홈</a>
         <a href="#about" data-nav="about">소개</a>
-        <a href="#delivery" data-nav="delivery">12월 납기·조건</a>
-        <a href="#videos" data-nav="wiki">차량백과</a>
+        <a href="/promo">이달의 조건</a>
+        <a href="/wiki">차량백과</a>
         <a href="#location" data-nav="location">오시는 길</a>
       </nav>
       <a class="header-btn" href="#quote" data-go-quote>견적 신청</a>
@@ -1771,8 +1771,8 @@
     <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
       <a href="#home" data-nav="home" class="active">홈</a>
       <a href="#about" data-nav="about">소개</a>
-      <a href="#delivery" data-nav="delivery">12월 납기·조건</a>
-      <a href="#videos" data-nav="wiki">차량백과</a>
+      <a href="/promo">이달의 조건</a>
+      <a href="/wiki">차량백과</a>
       <a href="#location" data-nav="location">오시는 길</a>
       <a href="#quote" data-go-quote>견적 신청</a>
     </nav>
@@ -2609,11 +2609,11 @@
             <span class="footer-sep">|</span>
             <a href="#quote" data-go-quote>견적 문의</a>
             <span class="footer-sep">|</span>
-            <a href="#wiki" data-nav="wiki">차량백과</a>
+            <a href="/promo">이달의 조건</a>
+            <span class="footer-sep">|</span>
+            <a href="/wiki">차량백과</a>
             <span class="footer-sep">|</span>
             <a href="#location" data-nav="location">오시는 길</a>
-            <span class="footer-sep">|</span>
-            <a href="#delivery" data-nav="delivery">12월 납기</a>
             <span class="footer-sep">|</span>
             <a class="footer-yt" href="https://www.youtube.com/@HYUNDAIGUN" target="_blank" rel="noopener"><svg viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#FF0000"/><polygon points="10,4.5 16.5,8.5 10,12.5" fill="#FFFFFF"/></svg>유튜브</a>
             <span class="footer-sep">|</span>
@@ -2875,6 +2875,20 @@
         switchPage("home", "quote");
       }
     });
+
+    // 다른 페이지(wiki·promo)에서 /#about, /#location, /#delivery, /#videos, /#quote로 들어올 때 해당 화면을 연다
+    function openPageFromHash() {
+      const hash = (window.location.hash || "").replace(/^#/, "");
+      if (!hash) return;
+      if (hash === "quote") {
+        switchPage("home", "quote");
+        return;
+      }
+      const pageMap = { home: "home", about: "about", delivery: "delivery", videos: "wiki", wiki: "wiki", location: "location" };
+      if (pageMap[hash]) switchPage(pageMap[hash]);
+    }
+    window.addEventListener("hashchange", openPageFromHash);
+    openPageFromHash();
 
     // Delivery 10-photo horizontal slider
     const delivSlider = document.getElementById("delivSlider");

@@ -188,6 +188,10 @@
     }
 
     /* Delivery 10-Photo Slider */
+    .deliv-frame {
+      position: relative;
+      margin-top: 18px;
+    }
     .deliv-slider {
       display: flex;
       gap: 12px;
@@ -195,8 +199,13 @@
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      margin-top: 18px;
       padding-bottom: 4px;
+      cursor: grab;
+    }
+    .deliv-slider.dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      user-select: none;
     }
     .deliv-slider::-webkit-scrollbar { display: none; }
     .deliv-card {
@@ -213,7 +222,34 @@
       object-fit: cover;
       display: block;
       background: var(--bg-soft);
+      user-select: none;
+      -webkit-user-drag: none;
     }
+    .deliv-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(20, 23, 28, 0.08);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      box-shadow: 0 2px 10px rgba(20, 23, 28, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s, transform 0.15s;
+    }
+    .deliv-arrow:hover:not(:disabled) { background: #ffffff; transform: translateY(-50%) scale(1.05); }
+    .deliv-arrow:active:not(:disabled) { transform: translateY(-50%) scale(0.95); }
+    .deliv-arrow:disabled { opacity: 0.32; cursor: default; box-shadow: none; }
+    .deliv-arrow svg { width: 20px; height: 20px; display: block; }
+    .deliv-arrow-prev { left: 10px; }
+    .deliv-arrow-next { right: 10px; }
     .deliv-body {
       padding: 11px 13px 13px;
     }
@@ -1828,62 +1864,66 @@
     <div class="page-view active" data-page="home">
       <section class="sec" id="process">
         <h2 class="sec-title">출고까지 진행 순서</h2>
-        <p class="sec-sub">상담부터 검수·번호 선택·인도까지 직접 챙겨드립니다.</p>
+        <p class="sec-sub">상담부터 출고, 검수, 차량번호 선택, 인도, 차량 설명, 사후 관리까지 직접 진행합니다.</p>
         <div class="process-grid">
           <div class="process-card">
             <span class="process-step">STEP 01</span>
-            <h3>니즈 파악 및<br />맞춤 상담</h3>
-            <p>운행 패턴과 예산에 맞춰 꼭 맞는 차종·트림을 제안해 드립니다.</p>
+            <h3>맞춤 상담</h3>
+            <p>운행 패턴과 예산에 맞춰 알맞은 차종과 트림을 추천해 드립니다.</p>
           </div>
           <div class="process-card">
             <span class="process-step">STEP 02</span>
-            <h3>출고일 안내 및<br />그달 맞춤 결제</h3>
-            <p>출고 예정일을 수시로 챙기고 그달의 공식 조건을 맞춥니다.</p>
+            <h3>출고 일정·결제 안내</h3>
+            <p>출고 예정일을 중간중간 확인해 드리고, 출고 월의 공식 조건과 가장 유리한 결제 방법을 안내드린 뒤 상의하여 진행합니다.</p>
           </div>
           <div class="process-card">
             <span class="process-step">STEP 03</span>
-            <h3>대신 최종 검수 및<br />번호 직접 선택</h3>
-            <p>도착 차량을 대신 검수해 공유하고 번호도 직접 고르십니다.</p>
+            <h3>신차 검수 및 차량번호 선택</h3>
+            <p>도착한 차량은 함께 검수하거나, 참석이 어려우실 경우 직접 검수해 사진으로 공유·보고드리며 차량번호 선택도 안내해 드립니다.</p>
           </div>
           <div class="process-card">
             <span class="process-step">STEP 04</span>
-            <h3>직접 마무리 인도 및<br />출고 후 케어</h3>
-            <p>용품 작업 후 직접 인도하며 타시는 동안 끝까지 챙깁니다.</p>
+            <h3>인도·차량 설명 및 사후 관리</h3>
+            <p>용품 작업 후 직접 인도하며 주요 기능을 설명해 드리고, 운행 중에도 필요한 지원을 이어갑니다.</p>
           </div>
         </div>
       </section>
 
       <section class="sec" id="deliveries">
         <h2 class="sec-title">실제 출고 현장</h2>
-        <p class="sec-sub">직접 검수·용품 작업 후 인도한 실차 사진입니다.<br />옆으로 넘겨서 확인해 보세요.</p>
-        <div class="deliv-slider" id="delivSlider">
-          <div class="deliv-card"><img src="deliv-g90.jpg" alt="제네시스 G90 블랙 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 G90</div><div class="deliv-sub">틴팅/검수 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-sonata.jpg" alt="쏘나타 디 엣지 출고" /><div class="deliv-body"><div class="deliv-name">쏘나타 디 엣지</div><div class="deliv-sub">출고 검수 대기</div></div></div>
-          <div class="deliv-card"><img src="deliv-staria.jpg" alt="스타리아 어린이보호차 출고" /><div class="deliv-body"><div class="deliv-name">스타리아 어린이보호차</div><div class="deliv-sub">특장/상용 출고</div></div></div>
-          <div class="deliv-card"><img src="deliv-grandeur.jpg" alt="그랜저 출고" /><div class="deliv-body"><div class="deliv-name">그랜저</div><div class="deliv-sub">틴팅/검수 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-gv80-wht.jpg" alt="제네시스 GV80 화이트 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 GV80</div><div class="deliv-sub">전시장 앞 출고</div></div></div>
-          <div class="deliv-card"><img src="deliv-palisade-blk.jpg" alt="디 올 뉴 팰리세이드 블랙" /><div class="deliv-body"><div class="deliv-name">디 올 뉴 팰리세이드</div><div class="deliv-sub">출고 작업 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-santafe.jpg" alt="싼타페 출고" /><div class="deliv-body"><div class="deliv-name">싼타페</div><div class="deliv-sub">출고 작업 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-ioniq9.jpg" alt="아이오닉 9 출고" /><div class="deliv-body"><div class="deliv-name">아이오닉 9</div><div class="deliv-sub">대형 전기 SUV 출고</div></div></div>
-          <div class="deliv-card"><img src="deliv-venue.jpg" alt="베뉴 출고" /><div class="deliv-body"><div class="deliv-name">베뉴</div><div class="deliv-sub">출고 작업 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-county.jpg" alt="카운티 어린이통학버스 출고" /><div class="deliv-body"><div class="deliv-name">카운티 어린이통학버스</div><div class="deliv-sub">버스 출고 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-palisade-wht2.jpg" alt="디 올 뉴 팰리세이드 화이트 탁송" /><div class="deliv-body"><div class="deliv-name">디 올 뉴 팰리세이드</div><div class="deliv-sub">탁송 출고 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-gv80.jpg" alt="제네시스 GV80 블랙 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 GV80</div><div class="deliv-sub">틴팅/용품 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-porter-ref.jpg" alt="포터 II 냉동탑차 출고" /><div class="deliv-body"><div class="deliv-name">포터 II 냉동탑차</div><div class="deliv-sub">특장/상용 출고</div></div></div>
-          <div class="deliv-card"><img src="deliv-tucson.jpg" alt="투싼 출고" /><div class="deliv-body"><div class="deliv-name">투싼</div><div class="deliv-sub">출고 작업 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-g90-wht.jpg" alt="제네시스 G90 화이트 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 G90</div><div class="deliv-sub">출고 검수 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-g80.jpg" alt="제네시스 G80 탁송 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 G80</div><div class="deliv-sub">탁송 출고 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-ioniq5.jpg" alt="아이오닉 5 출고" /><div class="deliv-body"><div class="deliv-name">아이오닉 5</div><div class="deliv-sub">전기차 출고</div></div></div>
-          <div class="deliv-card"><img src="deliv-gv70.jpg" alt="제네시스 GV70 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 GV70</div><div class="deliv-sub">틴팅/용품 완료</div></div></div>
-          <div class="deliv-card"><img src="deliv-porter.jpg" alt="포터 II 더블캡 출고" /><div class="deliv-body"><div class="deliv-name">포터 II 더블캡</div><div class="deliv-sub">상용 출고</div></div></div>
-          <div class="deliv-card"><img src="deliv-kona-wht.jpg" alt="코나 화이트 출고" /><div class="deliv-body"><div class="deliv-name">코나</div><div class="deliv-sub">틴팅/용품 완료</div></div></div>
+        <p class="sec-sub">직접 검수하고 인도한 출고 사진입니다.</p>
+        <div class="deliv-frame">
+          <div class="deliv-slider" id="delivSlider">
+            <div class="deliv-card"><img src="deliv-g90.jpg" alt="제네시스 G90 블랙 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 G90</div><div class="deliv-sub">틴팅/검수 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-sonata.jpg" alt="쏘나타 디 엣지 출고" /><div class="deliv-body"><div class="deliv-name">쏘나타 디 엣지</div><div class="deliv-sub">출고 검수 대기</div></div></div>
+            <div class="deliv-card"><img src="deliv-staria.jpg" alt="스타리아 어린이보호차 출고" /><div class="deliv-body"><div class="deliv-name">스타리아 어린이보호차</div><div class="deliv-sub">특장/상용 출고</div></div></div>
+            <div class="deliv-card"><img src="deliv-grandeur.jpg" alt="그랜저 출고" /><div class="deliv-body"><div class="deliv-name">그랜저</div><div class="deliv-sub">틴팅/검수 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-gv80-wht.jpg" alt="제네시스 GV80 화이트 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 GV80</div><div class="deliv-sub">전시장 앞 출고</div></div></div>
+            <div class="deliv-card"><img src="deliv-palisade-blk.jpg" alt="디 올 뉴 팰리세이드 블랙" /><div class="deliv-body"><div class="deliv-name">디 올 뉴 팰리세이드</div><div class="deliv-sub">출고 작업 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-santafe.jpg" alt="싼타페 출고" /><div class="deliv-body"><div class="deliv-name">싼타페</div><div class="deliv-sub">출고 작업 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-ioniq9.jpg" alt="아이오닉 9 출고" /><div class="deliv-body"><div class="deliv-name">아이오닉 9</div><div class="deliv-sub">대형 전기 SUV 출고</div></div></div>
+            <div class="deliv-card"><img src="deliv-venue.jpg" alt="베뉴 출고" /><div class="deliv-body"><div class="deliv-name">베뉴</div><div class="deliv-sub">출고 작업 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-county.jpg" alt="카운티 어린이통학버스 출고" /><div class="deliv-body"><div class="deliv-name">카운티 어린이통학버스</div><div class="deliv-sub">버스 출고 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-palisade-wht2.jpg" alt="디 올 뉴 팰리세이드 화이트 탁송" /><div class="deliv-body"><div class="deliv-name">디 올 뉴 팰리세이드</div><div class="deliv-sub">탁송 출고 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-gv80.jpg" alt="제네시스 GV80 블랙 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 GV80</div><div class="deliv-sub">틴팅/용품 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-porter-ref.jpg" alt="포터 II 냉동탑차 출고" /><div class="deliv-body"><div class="deliv-name">포터 II 냉동탑차</div><div class="deliv-sub">특장/상용 출고</div></div></div>
+            <div class="deliv-card"><img src="deliv-tucson.jpg" alt="투싼 출고" /><div class="deliv-body"><div class="deliv-name">투싼</div><div class="deliv-sub">출고 작업 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-g90-wht.jpg" alt="제네시스 G90 화이트 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 G90</div><div class="deliv-sub">출고 검수 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-g80.jpg" alt="제네시스 G80 탁송 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 G80</div><div class="deliv-sub">탁송 출고 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-ioniq5.jpg" alt="아이오닉 5 출고" /><div class="deliv-body"><div class="deliv-name">아이오닉 5</div><div class="deliv-sub">전기차 출고</div></div></div>
+            <div class="deliv-card"><img src="deliv-gv70.jpg" alt="제네시스 GV70 출고" /><div class="deliv-body"><div class="deliv-name">제네시스 GV70</div><div class="deliv-sub">틴팅/용품 완료</div></div></div>
+            <div class="deliv-card"><img src="deliv-porter.jpg" alt="포터 II 더블캡 출고" /><div class="deliv-body"><div class="deliv-name">포터 II 더블캡</div><div class="deliv-sub">상용 출고</div></div></div>
+            <div class="deliv-card"><img src="deliv-kona-wht.jpg" alt="코나 화이트 출고" /><div class="deliv-body"><div class="deliv-name">코나</div><div class="deliv-sub">틴팅/용품 완료</div></div></div>
+          </div>
+          <button type="button" class="deliv-arrow deliv-arrow-prev" id="delivPrev" aria-label="이전 출고 사진">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="deliv-arrow deliv-arrow-next" id="delivNext" aria-label="다음 출고 사진">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
         </div>
         <div class="deliv-nav">
           <div class="deliv-count" id="delivCount">1 / 20</div>
-          <div class="letter-ctrls">
-            <button type="button" class="letter-btn" id="delivPrev">← 이전</button>
-            <button type="button" class="letter-btn" id="delivNext">다음 →</button>
-          </div>
         </div>
       </section>
 
@@ -2852,6 +2892,7 @@
           el.classList.toggle("active", el.dataset.nav === pageId);
         }
       });
+      if (window.refreshDelivStatus) requestAnimationFrame(window.refreshDelivStatus);
       if (scrollTargetId) {
         const target = document.getElementById(scrollTargetId);
         if (target) {
@@ -2898,26 +2939,75 @@
 
     if (delivSlider) {
       const cards = delivSlider.querySelectorAll(".deliv-card");
+      const delivStep = () => (cards[0] ? cards[0].offsetWidth + 12 : 280);
       function updateDelivStatus() {
-        const cardW = cards[0] ? cards[0].offsetWidth + 12 : 280;
-        const idx = Math.min(cards.length, Math.max(1, Math.round(delivSlider.scrollLeft / cardW) + 1));
+        if (!delivSlider.clientWidth) return; // 숨겨진 화면(다른 탭)에서 계산된 0값으로 버튼이 잠기지 않게
+        const step = delivStep();
+        const maxScroll = Math.max(0, delivSlider.scrollWidth - delivSlider.clientWidth);
+        const idx = Math.min(cards.length, Math.max(1, Math.round(delivSlider.scrollLeft / step) + 1));
         if (delivCount) delivCount.textContent = `${idx} / ${cards.length}`;
         if (delivPrev) delivPrev.disabled = delivSlider.scrollLeft <= 5;
-        if (delivNext) delivNext.disabled = delivSlider.scrollLeft + delivSlider.clientWidth >= delivSlider.scrollWidth - 5;
+        if (delivNext) delivNext.disabled = delivSlider.scrollLeft >= maxScroll - 5;
       }
       delivSlider.addEventListener("scroll", updateDelivStatus, { passive: true });
+      window.addEventListener("resize", updateDelivStatus);
+      window.refreshDelivStatus = updateDelivStatus;
+      if (window.ResizeObserver) new ResizeObserver(updateDelivStatus).observe(delivSlider);
       if (delivPrev) {
         delivPrev.addEventListener("click", () => {
-          const step = cards[0] ? cards[0].offsetWidth + 12 : 280;
-          delivSlider.scrollBy({ left: -step, behavior: "smooth" });
+          delivSlider.scrollBy({ left: -delivStep(), behavior: "smooth" });
         });
       }
       if (delivNext) {
         delivNext.addEventListener("click", () => {
-          const step = cards[0] ? cards[0].offsetWidth + 12 : 280;
-          delivSlider.scrollBy({ left: step, behavior: "smooth" });
+          delivSlider.scrollBy({ left: delivStep(), behavior: "smooth" });
         });
       }
+
+      // PC 마우스로 사진을 잡고 좌우로 넘기기 (터치 스와이프는 브라우저 기본 동작 유지)
+      let dragStartX = 0, dragStartLeft = 0, dragging = false, dragged = false, suppressClick = false, dragPointerId = null;
+      delivSlider.addEventListener("dragstart", (e) => e.preventDefault());
+      delivSlider.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        dragging = true;
+        dragged = false;
+        dragStartX = e.clientX;
+        dragStartLeft = delivSlider.scrollLeft;
+        dragPointerId = e.pointerId;
+        delivSlider.classList.add("dragging");
+      });
+      delivSlider.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - dragStartX;
+        // 실제로 끌기 시작한 뒤에만 포인터를 잡는다 (단순 클릭의 카드 클릭 이벤트를 유지하기 위해)
+        if (!dragged && Math.abs(dx) > 5) {
+          dragged = true;
+          try { delivSlider.setPointerCapture(dragPointerId); } catch (err) {}
+        }
+        if (dragged) delivSlider.scrollLeft = dragStartLeft - dx;
+      });
+      const endDelivDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        delivSlider.classList.remove("dragging");
+        if (dragged) {
+          const step = delivStep();
+          const target = Math.min(cards.length - 1, Math.max(0, Math.round(delivSlider.scrollLeft / step)));
+          delivSlider.scrollTo({ left: target * step, behavior: "smooth" });
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 80);
+        }
+      };
+      delivSlider.addEventListener("pointerup", endDelivDrag);
+      delivSlider.addEventListener("pointercancel", endDelivDrag);
+      delivSlider.addEventListener("click", (e) => {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+          suppressClick = false;
+        }
+      }, true);
+
       updateDelivStatus();
     }
 

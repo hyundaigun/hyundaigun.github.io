@@ -82,7 +82,8 @@ a { color: inherit; text-decoration: none; }
 }
 .mobile-nav {
   display: flex;
-  gap: 0;
+  justify-content: center;
+  gap: 4px;
   overflow-x: auto;
   padding: 0 10px;
   background: #030E1C;
